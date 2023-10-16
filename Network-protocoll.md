@@ -2,6 +2,10 @@ Client and Server communicate over TCP.
 
 Each package starts with a u16 containing the type of the package. Client packages and Server package have different namespaces.
 
+The server can be in different states, which influences which package are accepted and how there are answered.
+
+The server starts in state `start`.
+
 # Types
 * All Rust primitive types: u8,u16,u32,u64,u128,i8,i16,i32,i64,i128,f32,f64,bool encoded in little endian
 * Compound Rust types: array [T;N] and tuples (X,Y, ...)
