@@ -19,6 +19,11 @@ Each package starts with a u16 containing the type of the package. Client packag
 |Field|Description|
 |-|-|
 |u32|UUID of the user|
+### Block Update (0x000B)
+|Field|Description|
+|-|-|
+|[i32;3]|position of block|
+|u8| type of the new block at current positon|
 
 ## Client Packages (from client to server)
 ### Login (0x0001)
