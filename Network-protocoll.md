@@ -19,6 +19,11 @@ Each package starts with a u16 containing the type of the package. Client packag
 |Field|Description|
 |-|-|
 |u32|UUID of the user|
+### Chunk Data (0x000A)
+|Field|Description|
+|-|-|
+|[i32;3]|position of chunk|
+|[u8;4096]| blocks in the chunk with strides x:1, y:16, z:256|
 ### Block Update (0x000B)
 |Field|Description|
 |-|-|
