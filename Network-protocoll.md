@@ -1,14 +1,39 @@
 Client and Server communicate over TCP.
-All numbers are encoded in little endian.
 
 Each package starts with a u16 containing the type of the package. Client packages and Server package have different namespaces.
 
-## Packages
+# Types
+* All Rust primitive types: u8,u16,u32,u64,u128,i8,i16,i32,i64,i128,f32,f64,bool encoded in little endian
+* Compound Rust types: array [T;N] and tuples (X,Y, ...)
+* String: length in bytes as u16 then utf-8 encodes bytes
+* Vec<T>: length in bytes as u32 then the bytes
 
-### Server Packages (from server to client)
-* 
+# Packages
 
-### Client Packages (from client to server)
-* Login (0x0001) Contains the length in bytes of the username u16 and then the username utf-8. At the moment only alphanumerical chars are allowed.
-* Request Chunk Data (0x000A) Contains the position of the chunk requested as [i32;3]
-* Block Update (0x000B) Contains the position of the block as [i32;3], if the block was placed: true or destroyed: false, the new block as u8 (if detroyed 0x00)
+## Server Packages (from server to client)
+### Login Failed (0x0001)
+|Field|Description|
+|-|-|
+|String|Reason to display to the user|
+### Login Success (0x0002)
+|Field|Description|
+|-|-|
+|u32|UUID of the user|
+
+## Client Packages (from client to server)
+### Login (0x0001)
+|Field|Description|
+|-|-|
+|String|The username, can only contain alphanumeric char|
+
+### Request Chunk Data (0x000A)
+|Field|Description|
+|-|-|
+|[i32;3]|position of the requested chunkdata|
+
+### Block Update (0x000B)
+|Field|Description|
+|-|-|
+|[i32;3]|position of block|
+|bool|true: placed, false: destroyed|
+|u8| which block was placed, 0x00 when destroyed|
