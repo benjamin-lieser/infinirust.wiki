@@ -22,7 +22,7 @@ The server starts in state `start`.
 ### Login Success (0x0002)
 |Field|Description|
 |-|-|
-|u32|UUID of the user|
+|u64|uid of the user|
 ### Chunk Data (0x000A)
 |Field|Description|
 |-|-|
