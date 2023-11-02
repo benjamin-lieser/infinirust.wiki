@@ -7,7 +7,8 @@ The server can be in different states, which influences which package are accept
 The server starts in state `start`.
 
 # Types
-* All Rust primitive types: u8,u16,u32,u64,u128,i8,i16,i32,i64,i128,f32,f64,bool encoded in little endian
+* The Rust primitive types: u8,u16,u32,u64,u128,i8,i16,i32,i64,i128,f32,f64 encoded in little endian
+* bool: a u8 with 0 = false and all other values true
 * Compound Rust types: array [T;N] and tuples (X,Y, ...)
 * String: length in bytes as u16 then utf-8 encodes bytes
 * Vec<T>: length in bytes as u32 then the bytes
