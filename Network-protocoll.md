@@ -33,7 +33,8 @@ The server starts in state `start`.
 |Field|Description|
 |-|-|
 |[i32;3]|position of block|
-|u8| type of the new block at current positon|
+|u8| type of the new block at current positon, 0 means the block was detroyed|
+|[u8;3]| reserved|
 
 ## Client Packages (from client to server)
 ### Login (0x0001)
@@ -50,5 +51,5 @@ The server starts in state `start`.
 |Field|Description|
 |-|-|
 |[i32;3]|position of block|
-|bool|true: placed, false: destroyed|
-|u8| which block was placed, 0x00 when destroyed|
+|u8| type of the new block at current positon, 0 means the block was detroyed|
+|[u8;3]| reserved|
