@@ -23,7 +23,18 @@ The server starts in state `start`.
 ### Login Success (0x0002)
 |Field|Description|
 |-|-|
-|u64|uid of the user|
+|u64|uid of the player|
+### Player Login (0x0003)
+Send when a player logs in
+|Field|Description|
+|-|-|
+|String|Player Name|
+|u64|uid of the player|
+### Player Logout (0x0004)
+Send when a player logs out (Or disconnects)
+|Field|Description|
+|-|-|
+|u64|uid of the player|
 ### Chunk Data (0x000A)
 |Field|Description|
 |-|-|
@@ -35,6 +46,13 @@ The server starts in state `start`.
 |[i32;3]|position of block|
 |u8| type of the new block at current positon, 0 means the block was detroyed|
 |[u8;3]| reserved|
+### Player Position Update (0x000C)
+|Field|Description|
+|-|-|
+|u64|player uid|
+|[f64;3]|position of the player|
+|f32|pitch|
+|f32|yaw|
 
 ## Client Packages (from client to server)
 ### Login (0x0001)
@@ -53,3 +71,10 @@ The server starts in state `start`.
 |[i32;3]|position of block|
 |u8| type of the new block at current positon, 0 means the block was detroyed|
 |[u8;3]| reserved|
+
+### Player Position Update (0x000C)
+|Field|Description|
+|-|-|
+|[f64;3]|position of the player|
+|f32|pitch|
+|f32|yaw|
